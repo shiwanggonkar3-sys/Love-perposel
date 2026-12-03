@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little question ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff1f5 55%, #ffd1df);
+    color: #5a1831; overflow: hidden;
+  }
+  .card {
+    width: min(92vw, 440px); padding: 34px 24px 42px; text-align: center;
+    background: rgba(255,255,255,.88); border-radius: 28px;
+    box-shadow: 0 18px 55px rgba(145, 35, 82, .16);
+  }
+  .heart { font-size: 54px; animation: beat 1.2s infinite; }
+  h1 { font-size: clamp(30px, 8vw, 42px); margin: 12px 0; color: #e32663; }
+  p { font-size: 17px; line-height: 1.6; margin: 12px 0 24px; }
+  .buttons { display:flex; justify-content:center; align-items:center; gap:14px; min-height:58px; }
+  button {
+    border:0; border-radius:999px; padding:14px 25px; font-size:17px;
+    font-weight:700; cursor:pointer; touch-action: manipulation;
+  }
+  #yes { color:white; background:#e32663; box-shadow:0 7px 18px #e3266344; }
+  #no { color:#7a3550; background:#f8dce6; position:relative; }
+  #result { display:none; margin-top:22px; font-size:20px; font-weight:700; color:#e32663; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.14)} }
+  .small { font-size:13px; color:#956477; margin-top:25px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">❤️</div>
+    <h1>I LOVE YOU</h1>
+    <p>I don't know what the future holds, but I know one thing…<br>
+    you make my every moment special. ❤️<br><strong>Will you be mine?</strong></p>
+    <div class="buttons">
+      <button id="yes">YES ❤️</button>
+      <button id="no">NO 🙈</button>
+    </div>
+    <div id="result">Awww! You just made my day!<br>I LOVE YOU SO MUCH! ❤️🥹</div>
+    <div class="small">Made with a little courage and lots of love 💌</div>
+  </main>
+<script>
+const no = document.getElementById('no');
+const yes = document.getElementById('yes');
+const result = document.getElementById('result');
+function moveNo() {
+  const margin = 12;
+  const maxX = Math.max(margin, window.innerWidth - no.offsetWidth - margin);
+  const maxY = Math.max(margin, window.innerHeight - no.offsetHeight - margin);
+  no.style.position = 'fixed';
+  no.style.left = (margin + Math.random() * (maxX - margin)) + 'px';
+  no.style.top = (margin + Math.random() * (maxY - margin)) + 'px';
+}
+no.addEventListener('pointerenter', moveNo);
+no.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+no.addEventListener('click', moveNo);
+yes.addEventListener('click', () => {
+  result.style.display = 'block';
+  yes.textContent = 'YESSS! ❤️';
+  no.style.display = 'none';
+});
+</script>
+</body>
+</html>
